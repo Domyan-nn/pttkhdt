@@ -52,7 +52,6 @@ public class KiemThuNhanVien {
         kt("mk ngan", nem(() -> new TaiKhoan(nv3, "cc1", "123", VaiTro.NhanVien)));
         kt("ten dn sai", nem(() -> new TaiKhoan(nv3, "a b", "matkhau1", VaiTro.NhanVien).taoHoacCapNhatTaiKhoan(null)));
         kt("lien ket 2 chieu", nv.getTaiKhoan() == tkNv && tkNv.getNhanVien() == nv);
-        kt("layHoSoCuaNguoiDung", NhanVien.layHoSoCuaNguoiDung(2) == nv && NhanVien.layHoSoCuaNguoiDung(99) == null);
 
         PhienDangNhap p = new PhienDangNhap(tkNv).taoPhien(VaiTro.NhanVien);
         kt("phien hieu luc", p.conHieuLuc());
@@ -103,10 +102,12 @@ public class KiemThuNhanVien {
         NhatKyThaoTac nk = new NhatKyThaoTac(tkAd);
         nk.ghiNhatKy("NgungHoatDong", "NV002", null);
         nv.chuyenSangNgungHoatDong();
-        TaiKhoan.khoaTaiKhoanLienQuan("NV002");
-        PhienDangNhap.voHieuPhienLienQuan(tkNv.getMaTaiKhoan());
-        kt("ngung hoat dong", !nv.kiemTraDangHoatDong() && !nv.kiemTraNguoiNhanHoatDong());
-        kt("khoa tk lien quan", tkNv.getTrangThai() == TrangThaiTaiKhoan.BiKhoa);
+        Integer maTkKhoa = TaiKhoan.khoaTaiKhoanLienQuan("NV002");
+        kt("khoa tk lien quan", tkNv.getTrangThai() == TrangThaiTaiKhoan.BiKhoa && maTkKhoa == tkNv.getMaTaiKhoan());
+        kt("khoa chua vo hieu phien", p2.conHieuLuc());
+        PhienDangNhap.voHieuPhienLienQuan(maTkKhoa);
+        kt("ngung hoat dong", !nv.kiemTraDangHoatDong());
+        kt("khoa tk khi chua co tk", TaiKhoan.khoaTaiKhoanLienQuan("NV003") == null);
         kt("phien vo hieu", !p2.conHieuLuc());
         kt("khong cap nhat ho so ngung", !nv.kiemTraHoSoVaTrangThai() && nem(() -> nv.capNhatHoSo(new NhanVien("NV002", "A", "B", null))));
         kt("giu lich su", NhanVien.timHoSo("NV002").size() == 1);

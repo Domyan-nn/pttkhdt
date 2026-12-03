@@ -6,7 +6,7 @@ namespace S2Nhom10.QuanLyNhanVien.Entity;
 
 /// <summary>
 /// Lớp thực thể NhanVien (Bảng 36 – Đặc tả lớp NhanVien). Hồ sơ nhân viên, kể cả người giữ vai trò Admin.
-/// Phương thức tương ứng thông điệp gửi tới :NhanVien trong Hình 43–47 (UC03–UC07).
+/// Phương thức tương ứng thông điệp gửi tới :NhanVien trong Hình 44–47 (UC04–UC07).
 /// </summary>
 public class NhanVien
 {
@@ -50,13 +50,6 @@ public class NhanVien
         using var cmd = gd.Lenh($"SELECT {Cot} FROM NhanVien WHERE MaNhanVien = @ma", ("@ma", maNhanVien));
         using var r = cmd.ExecuteReader();
         return r.Read() ? Doc(r) : null;
-    }
-
-    /// <summary>UC03 – lấy hồ sơ gắn với tài khoản đang đăng nhập. {static}</summary>
-    public static NhanVien? LayHoSoCuaNguoiDung(GiaoDich gd, int maTaiKhoan)
-    {
-        var ma = gd.GiaTri<string>("SELECT MaNhanVien FROM TaiKhoan WHERE MaTaiKhoan = @tk", ("@tk", maTaiKhoan));
-        return ma == null ? null : LayChiTiet(gd, ma);
     }
 
     /// <summary>Kiểm tra dữ liệu hồ sơ (dùng chung cho thêm và cập nhật). Trả về thông báo lỗi hoặc null.</summary>
@@ -108,15 +101,9 @@ public class NhanVien
             ("@ma", MaNhanVien), ("@ten", HoTen), ("@cv", ChucVu), ("@lh", LienHe));
     }
 
-    /// <summary>UC02, UC07 – trả trạng thái hiện tại của hồ sơ (null nếu không tồn tại).</summary>
+    /// <summary>UC07 – trả trạng thái hiện tại của hồ sơ (null nếu không tồn tại).</summary>
     public static string? KiemTraTrangThai(GiaoDich gd, string maNhanVien) =>
         gd.GiaTri<string>("SELECT TrangThai FROM NhanVien WHERE MaNhanVien = @ma", ("@ma", maNhanVien));
-
-    /// <summary>UC08 – kiểm tra nhân viên đang hoạt động trước khi phân ca.</summary>
-    public static bool KiemTraDangHoatDong(GiaoDich gd, string maNhanVien) => KiemTraTrangThai(gd, maNhanVien) == HoatDong;
-
-    /// <summary>UC16 – kiểm tra người nhận việc đang hoạt động.</summary>
-    public static bool KiemTraNguoiNhanHoatDong(GiaoDich gd, string maNhanVien) => KiemTraDangHoatDong(gd, maNhanVien);
 
     /// <summary>UC07 – chuyển hồ sơ sang NgungHoatDong, giữ lịch sử (không xóa – BR14).</summary>
     public static void ChuyenSangNgungHoatDong(GiaoDich gd, string maNhanVien)

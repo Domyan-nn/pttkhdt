@@ -37,11 +37,11 @@ public class NhanVien {
 
     public NhanVien layChiTiet() { return this; }
 
-    public static NhanVien layHoSoCuaNguoiDung(int maTaiKhoan) {
-        for (TaiKhoan t : KhoDuLieu.TAI_KHOAN)
-            if (t.getMaTaiKhoan() == maTaiKhoan) return t.getNhanVien();
-        return null;
-    }
+    /** Cắt khoảng trắng; chuỗi rỗng thành null (dùng chung cho các lớp entity). */
+    static String chuanHoa(String s) { return (s == null || s.isBlank()) ? null : s.trim(); }
+
+    /** Hồ sơ đã lưu trong kho và đang hoạt động (điều kiện chung của UC06). */
+    private boolean daLuuVaHoatDong() { return KhoDuLieu.NHAN_VIEN.contains(this) && kiemTraDangHoatDong(); }
 
     public String loiThongTin() {
         if (hoTen == null || hoTen.isBlank()) return "Vui lòng nhập họ tên.";
@@ -64,31 +64,29 @@ public class NhanVien {
         maNhanVien = maNhanVien.trim();
         hoTen = hoTen.trim();
         chucVu = chucVu.trim();
-        lienHe = (lienHe == null || lienHe.isBlank()) ? null : lienHe.trim();
+        lienHe = chuanHoa(lienHe);
         trangThai = TrangThaiNhanVien.HoatDong;
         KhoDuLieu.NHAN_VIEN.add(this);
         return this;
     }
 
     public boolean kiemTraHoSoVaTrangThai() {
-        return KhoDuLieu.NHAN_VIEN.contains(this) && kiemTraDangHoatDong() && loiThongTin() == null;
+        return daLuuVaHoatDong() && loiThongTin() == null;
     }
 
     public void capNhatHoSo(NhanVien thongTin) {
-        if (!KhoDuLieu.NHAN_VIEN.contains(this) || !kiemTraDangHoatDong())
+        if (!daLuuVaHoatDong())
             throw new IllegalStateException("Hồ sơ không tồn tại hoặc đã ngừng hoạt động.");
         String loi = thongTin.loiThongTin();
         if (loi != null) throw new IllegalArgumentException(loi);
         hoTen = thongTin.hoTen.trim();
         chucVu = thongTin.chucVu.trim();
-        lienHe = (thongTin.lienHe == null || thongTin.lienHe.isBlank()) ? null : thongTin.lienHe.trim();
+        lienHe = chuanHoa(thongTin.lienHe);
     }
 
     public TrangThaiNhanVien kiemTraTrangThai() { return trangThai; }
 
     public boolean kiemTraDangHoatDong() { return trangThai == TrangThaiNhanVien.HoatDong; }
-
-    public boolean kiemTraNguoiNhanHoatDong() { return kiemTraDangHoatDong(); }
 
     public void chuyenSangNgungHoatDong() { trangThai = TrangThaiNhanVien.NgungHoatDong; }
 

@@ -21,7 +21,7 @@ public class NhatKyThaoTac {
             throw new IllegalArgumentException("Hành động và đối tượng là bắt buộc.");
         this.hanhDong = hanhDong.trim();
         this.doiTuong = doiTuong.trim();
-        this.noiDung = (noiDung == null || noiDung.isBlank()) ? null : noiDung.trim();
+        this.noiDung = NhanVien.chuanHoa(noiDung);
         this.thoiDiem = KhoDuLieu.bayGio.get();
         this.maNhatKy = KhoDuLieu.maNhatKyTiepTheo++;
         KhoDuLieu.NHAT_KY.add(this);

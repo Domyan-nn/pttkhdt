@@ -100,12 +100,17 @@ public class TaiKhoan {
         return KhoDuLieu.TAI_KHOAN.stream().anyMatch(TaiKhoan::laAdminHoatDong);
     }
 
-    public static void khoaTaiKhoanLienQuan(String maNhanVien) {
+    /**
+     * UC07 – khóa tài khoản của nhân viên bị ngừng hoạt động (BR02) và trả mã tài khoản (null nếu chưa có).
+     * Việc vô hiệu phiên do PhienDangNhap.voHieuPhienLienQuan đảm nhiệm, đúng thứ tự thông điệp ở UC07.
+     */
+    public static Integer khoaTaiKhoanLienQuan(String maNhanVien) {
         for (TaiKhoan t : KhoDuLieu.TAI_KHOAN)
             if (t.nhanVien.getMaNhanVien().equals(maNhanVien)) {
                 t.trangThai = TrangThaiTaiKhoan.BiKhoa;
-                t.cacPhien.forEach(PhienDangNhap::voHieu);
+                return t.maTaiKhoan;
             }
+        return null;
     }
 
     private boolean laAdminHoatDong() {

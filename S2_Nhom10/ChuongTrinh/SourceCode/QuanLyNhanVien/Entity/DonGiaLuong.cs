@@ -31,7 +31,7 @@ public class DonGiaLuong
         if (n == 0) GhiDonGiaBanDau(gd, maNhanVien, thang, donGiaGio);
     }
 
-    /// <summary>UC12 – trả mức đơn giá áp dụng cho tháng lương (mức có tháng hiệu lực gần nhất không sau tháng đó).</summary>
+    /// <summary>UC04 (đơn giá hiện tại), UC12 – trả mức đơn giá áp dụng cho tháng (mức có tháng hiệu lực gần nhất không sau tháng đó).</summary>
     public static decimal? LayDonGiaHieuLuc(GiaoDich gd, string maNhanVien, DateTime thang) =>
         gd.GiaTri<decimal?>(@"SELECT TOP 1 DonGiaGio FROM DonGiaLuong
             WHERE MaNhanVien = @ma AND ThangHieuLuc <= @thang ORDER BY ThangHieuLuc DESC",
