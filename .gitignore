@@ -3,8 +3,5 @@ bin/
 obj/
 .vs/
 *.user
-# Java build
-out/
-*.class
 # Office lock files
 ~$*
